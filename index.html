@@ -20,24 +20,26 @@ svg{width:28px;height:28px;fill:#fff;display:block;margin:auto}
 #feed::-webkit-scrollbar{display:none}
 .vid{height:100%;scroll-snap-align:start;position:relative;background:#111}
 .vid video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.top{position:absolute;top:16px;left:0;right:0;display:flex;justify-content:center;gap:24px;z-index:5;font-weight:700;font-size:17px}
+.top{position:absolute;top:16px;left:0;right:0;display:flex;justify-content:center;gap:22px;z-index:5;font-weight:700;font-size:17px;align-items:center}
 .top b{opacity:.65}.top b.on{opacity:1;border-bottom:3px solid #00CFFF;padding-bottom:5px}
-.top .srch{position:absolute;right:16px;top:-2px}.top .srch svg{width:26px;height:26px}
+.live{position:absolute;left:16px;top:-3px;font-size:13px;font-weight:900;background:#FF2D55;padding:4px 9px;border-radius:6px;letter-spacing:1px}
+.srch{position:absolute;right:16px;top:-3px}.srch svg{width:26px;height:26px}
 .info{position:absolute;left:14px;right:84px;bottom:22px;z-index:5;text-shadow:0 1px 5px #000}
 .info p{margin-top:7px;font-size:15px;line-height:1.35}
-.acts{position:absolute;right:8px;bottom:18px;z-index:5;display:flex;flex-direction:column;gap:20px;align-items:center;width:60px}
+.acts{position:absolute;right:8px;bottom:18px;z-index:5;display:flex;flex-direction:column;gap:19px;align-items:center;width:60px}
 .acts div{text-align:center;font-size:12px;font-weight:600}
 .acts .liked svg{fill:#FF2D55}
 .ava{width:50px;height:50px;border-radius:50%;border:2px solid #fff;object-fit:cover}
 .plus{width:20px;height:20px;border-radius:50%;margin:-11px auto 0;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:15px;position:relative;border:2px solid #000}
-.disc{width:42px;height:42px;border-radius:50%;background:conic-gradient(#333,#000,#333,#000,#333);border:9px solid #1c1c1c;animation:spin 4s linear infinite;margin:auto}
+.disc{width:42px;height:42px;border-radius:50%;background:conic-gradient(#00CFFF,#7B2FFF,#00CFFF);border:8px solid #1c1c1c;animation:spin 4s linear infinite;margin:auto}
 @keyframes spin{to{transform:rotate(360deg)}}
 .bar{position:absolute;left:0;right:0;bottom:0;height:3px;background:rgba(255,255,255,.25);z-index:6}
 .bar i{display:block;height:100%;width:0}
-nav{position:fixed;left:0;right:0;bottom:0;height:62px;background:#000;border-top:1px solid #1e1e1e;display:flex;z-index:50;padding-bottom:env(safe-area-inset-bottom)}
-nav button{flex:1;background:none;border:0;color:#999;font-size:10px;font-weight:600}
+nav{position:fixed;left:0;right:0;bottom:0;height:62px;background:#000;border-top:1px solid #1e1e1e;display:flex;z-index:50}
+nav button{flex:1;background:none;border:0;color:#999;font-size:10px;font-weight:600;position:relative}
 nav button svg{width:25px;height:25px;fill:#999;margin-bottom:3px}
 nav button.on{color:#fff}nav button.on svg{fill:#fff}
+.badge{position:absolute;top:4px;right:calc(50% - 22px);background:#FF2D55;color:#fff;font-size:10px;font-weight:800;min-width:17px;height:17px;border-radius:10px;display:flex;align-items:center;justify-content:center;padding:0 4px}
 .create{width:46px;height:32px;border-radius:9px;display:flex;align-items:center;justify-content:center;margin:auto}
 .create svg{width:22px;height:22px;fill:#fff;margin:0}
 .head{padding:16px;display:flex;justify-content:space-between;align-items:center;font-size:18px;font-weight:800}
@@ -61,18 +63,29 @@ nav button.on{color:#fff}nav button.on svg{fill:#fff}
 .tabs button svg{fill:#888;width:24px;height:24px}
 .tabs button.on{border-bottom:3px solid #00CFFF}.tabs button.on svg{fill:#fff}
 .row{display:flex;align-items:center;gap:14px;padding:16px;border-bottom:1px solid #161616;font-size:16px}
-.row span{flex:1}.row small{color:#888}.row svg{width:23px;height:23px;margin:0;fill:#ccc}
+.row span{flex:1}.row small{color:#888}
 .sw{width:48px;height:28px;border-radius:20px;background:#333;position:relative;flex:none}
 .sw:after{content:"";position:absolute;width:22px;height:22px;border-radius:50%;background:#fff;top:3px;left:3px;transition:.2s}
 .sw.on{background:#00CFFF}.sw.on:after{left:23px}
 .notif{display:flex;gap:12px;padding:14px 16px;border-bottom:1px solid #161616;align-items:center}
 .notif img{width:48px;height:48px;border-radius:50%;object-fit:cover}
-.sheet{position:fixed;left:0;right:0;bottom:0;height:62dvh;background:#121212;border-radius:20px 20px 0 0;z-index:80;display:none;padding:16px;overflow-y:auto}
+.sheet{position:fixed;left:0;right:0;bottom:0;height:64dvh;background:#121212;border-radius:20px 20px 0 0;z-index:80;display:none;padding:16px;overflow-y:auto}
 .sheet.on{display:block}
-.sheet input{width:100%;padding:13px 16px;border-radius:24px;border:0;background:#262626;color:#fff;margin-top:12px;font-size:15px}
-.cmt{padding:11px 0;border-bottom:1px solid #222}
+.cmt{display:flex;gap:11px;padding:11px 0;border-bottom:1px solid #222}
+.cmt img{width:38px;height:38px;border-radius:50%;object-fit:cover}
+.cbar{display:flex;gap:9px;margin-top:14px;align-items:center}
+.cbar input{flex:1;padding:13px 16px;border-radius:24px;border:0;background:#262626;color:#fff;font-size:15px}
+.send{width:46px;height:46px;border-radius:50%;border:0;flex:none;display:flex;align-items:center;justify-content:center}
+.send svg{width:21px;height:21px;margin:0}
 .toast{position:fixed;bottom:82px;left:50%;transform:translateX(-50%);background:#262626;padding:11px 20px;border-radius:24px;z-index:90;display:none;font-weight:600;white-space:nowrap}
 .vf{color:#00CFFF;font-size:15px}
+.sbar{display:flex;gap:10px;align-items:center;padding:14px 16px}
+.sbar input{flex:1;padding:13px 16px;border-radius:12px;border:0;background:#1c1c1c;color:#fff;font-size:16px}
+.chip{display:inline-block;background:#1c1c1c;padding:9px 15px;border-radius:20px;margin:0 0 10px 10px;font-weight:600}
+.user{display:flex;gap:12px;align-items:center;padding:12px 16px}
+.user img{width:50px;height:50px;border-radius:50%;object-fit:cover}
+.user div{flex:1}.user small{color:#888}
+.fbtn{border:0;color:#fff;padding:9px 18px;border-radius:9px;font-weight:700}
 </style>
 </head>
 <body>
@@ -80,8 +93,28 @@ nav button.on{color:#fff}nav button.on svg{fill:#fff}
 
 <section id="s-feed" class="screen on"><div id="feed"></div></section>
 
+<section id="s-search" class="screen">
+<div class="sbar"><span onclick="go('feed')" style="font-size:28px">‹</span>
+<input id="q" placeholder="Rechercher" oninput="search(this.value)"></div>
+<div id="sugg"><p style="padding:6px 16px 12px;color:#aaa;font-weight:700">Tendances</p>
+<span class="chip">#musique</span><span class="chip">#bunia</span><span class="chip">#goma</span><span class="chip">#congo</span><span class="chip">Hollychrist</span></div>
+<div id="results"></div>
+</section>
+
+<section id="s-live" class="screen">
+<div class="head"><span onclick="go('feed')" style="font-size:28px">‹</span><span>LIVE</span><span style="width:20px"></span></div>
+<div style="padding:16px">
+<div style="border-radius:18px;overflow:hidden;position:relative">
+<img src="https://picsum.photos/600/800?random=21" style="width:100%;display:block">
+<span class="live" style="left:14px;top:14px">LIVE</span>
+<div style="position:absolute;left:14px;bottom:14px;text-shadow:0 1px 5px #000"><b>@marie.cd</b><p>Session acoustique en direct</p><small>1,248 spectateurs</small></div>
+</div>
+<button class="btn grad" style="width:100%;margin-top:18px" onclick="toast('Ton LIVE démarre bientôt')">Démarrer mon LIVE</button>
+</div>
+</section>
+
 <section id="s-flash" class="screen">
-<div class="head"><span>Flash</span><svg viewBox="0 0 24 24"><path d="M15.5 14h-.8l-.3-.3a6.5 6.5 0 1 0-.7.7l.3.3v.8L20 21.5 21.5 20zm-6 0a4.5 4.5 0 1 1 0-9 4.5 4.5 0 0 1 0 9z"/></svg></div>
+<div class="head"><span>Flash</span><svg viewBox="0 0 24 24" onclick="go('search')"><path d="M15.5 14h-.8l-.3-.3a6.5 6.5 0 1 0-.7.7l.3.3v.8L20 21.5 21.5 20zm-6 0a4.5 4.5 0 1 1 0-9 4.5 4.5 0 0 1 0 9z"/></svg></div>
 <div class="grid" id="flashGrid"></div>
 </section>
 
@@ -91,7 +124,7 @@ nav button.on{color:#fff}nav button.on svg{fill:#fff}
 <p style="color:#aaa;margin-bottom:20px">Choisis une vidéo de ta galerie</p>
 <input type="file" accept="video/*" id="file" hidden>
 <button class="btn grad" onclick="file.click()">Ouvrir la galerie</button>
-<video id="prev" controls playsinline style="width:100%;max-height:46dvh;margin-top:18px;border-radius:14px;display:none"></video>
+<video id="prev" autoplay muted loop playsinline style="width:100%;max-height:46dvh;margin-top:18px;border-radius:14px;display:none;object-fit:cover"></video>
 <input id="cap" placeholder="Écris une légende..." style="width:100%;padding:14px;margin-top:16px;border-radius:12px;border:0;background:#1c1c1c;color:#fff;font-size:15px">
 <button class="btn grad" style="width:100%;margin-top:14px" onclick="publish()">Publier</button>
 </div>
@@ -99,9 +132,14 @@ nav button.on{color:#fff}nav button.on svg{fill:#fff}
 
 <section id="s-inbox" class="screen">
 <div class="head"><span>Inbox</span></div>
+<p style="padding:4px 16px;color:#aaa;font-weight:700">Notifications</p>
 <div class="notif"><img src="https://i.pravatar.cc/100?img=47"><div><b>marie.cd</b> a aimé ta vidéo<br><small style="color:#888">Il y a 5 min</small></div></div>
 <div class="notif"><img src="https://i.pravatar.cc/100?img=12"><div><b>kevin_goma</b> a commencé à te suivre<br><small style="color:#888">Il y a 1 h</small></div></div>
 <div class="notif"><img src="https://i.pravatar.cc/100?img=45"><div><b>sarah.b</b> t'a envoyé 50 Blink Coin<br><small style="color:#888">Hier</small></div></div>
+<p style="padding:18px 16px 4px;color:#aaa;font-weight:700">Messages</p>
+<div class="notif" onclick="toast('Conversation marie.cd')"><img src="https://i.pravatar.cc/100?img=47"><div style="flex:1"><b>marie.cd</b><br><small style="color:#ccc">Ton nouveau son est prêt ?</small></div><small style="color:#888">10:12</small></div>
+<div class="notif" onclick="toast('Conversation kevin_goma')"><img src="https://i.pravatar.cc/100?img=12"><div style="flex:1"><b>kevin_goma</b><br><small style="color:#ccc">On se voit au studio demain</small></div><small style="color:#888">Hier</small></div>
+<div class="notif" onclick="toast('Conversation sarah.b')"><img src="https://i.pravatar.cc/100?img=45"><div style="flex:1"><b>sarah.b</b><br><small style="color:#ccc">Merci pour le LIVE</small></div><small style="color:#888">Lun</small></div>
 </section>
 
 <section id="s-profile" class="screen">
@@ -111,7 +149,7 @@ nav button.on{color:#fff}nav button.on svg{fill:#fff}
 <div class="ring grad"><img src="https://i.pravatar.cc/200?img=59"></div>
 <h2 id="pname" style="margin-top:10px">Hollychrist</h2>
 <p id="pbio" style="color:#ccc;margin-top:4px">Musique, créativité et inspiration. Bunia</p>
-<div class="stats"><div><b>128</b><small>Suivis</small></div><div><b>1.2K</b><small>Abonnés</small></div><div><b>8.5K</b><small>J'aime</small></div></div>
+<div class="stats"><div><b>128</b><small>Suivis</small></div><div><b>1.2K</b><small>Abonnés</small></div><div><b id="totalLikes">8.5K</b><small>J'aime</small></div></div>
 <button class="btn grad" onclick="editProfile()">Modifier le profil</button>
 <button class="btn gray" onclick="toast('Lien copié')">Partager</button>
 </div>
@@ -119,14 +157,14 @@ nav button.on{color:#fff}nav button.on svg{fill:#fff}
 <button class="btn" style="background:#FFC400;color:#000" onclick="go('settings')">Retrait</button></div>
 <div class="tabs">
 <button class="on"><svg viewBox="0 0 24 24"><path d="M4 4h7v7H4zm9 0h7v7h-7zM4 13h7v7H4zm9 0h7v7h-7z"/></svg></button>
-<button onclick="toast('Vidéos aimées')"><svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.7-10-9.3C.4 8.6 2.3 5 5.7 5c2 0 3.4 1.1 4.3 2.4h4C15 6.1 16.4 5 18.4 5c3.4 0 5.3 3.6 3.6 6.7C19.5 16.3 12 21 12 21z" transform="scale(.92) translate(1,0)"/></svg></button>
-<button onclick="toast('Sauvegardées')"><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4.5L6 21z"/></svg></button>
+<button onclick="toast('Vidéos aimées')"><svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54z"/></svg></button>
+<button onclick="toast('Sauvegardées')"><svg viewBox="0 0 24 24"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4.6L5 21V4a1 1 0 0 1 1-1z"/></svg></button>
 </div>
 <div class="grid" id="profGrid"></div>
 </section>
 
 <section id="s-settings" class="screen">
-<div class="head"><span onclick="go('profile')" style="font-size:28px;line-height:1">‹</span><span>Paramètres</span><span style="width:20px"></span></div>
+<div class="head"><span onclick="go('profile')" style="font-size:28px">‹</span><span>Paramètres</span><span style="width:20px"></span></div>
 <div class="coin" style="flex-direction:column;align-items:stretch;gap:12px">
 <b>Monétisation PRO</b>
 <div><span class="coinB">B</span> <b style="font-size:26px">1,250</b> Blink Coin<br><small style="color:#FFC400">≈ 12.50 $</small></div>
@@ -136,25 +174,23 @@ nav button.on{color:#fff}nav button.on svg{fill:#fff}
 <div><b>Minimum</b><br><small style="color:#aaa">1,000 coins</small></div>
 <div><b>Cadeaux</b><br><small style="color:#aaa">Reçus</small></div></div>
 </div>
-<div class="row"><svg viewBox="0 0 24 24"><path d="M12 12a5 5 0 1 0-5-5 5 5 0 0 0 5 5zm0 2c-4 0-8 2-8 5v2h16v-2c0-3-4-5-8-5z"/></svg><span>Mon compte</span>›</div>
-<div class="row"><svg viewBox="0 0 24 24"><path d="M12 2l8 3v6c0 5-3.4 9.4-8 11-4.6-1.6-8-6-8-11V5z"/></svg><span>Confidentialité</span>›</div>
-<div class="row"><svg viewBox="0 0 24 24"><path d="M12 22a2.5 2.5 0 0 0 2.5-2.5h-5A2.5 2.5 0 0 0 12 22zm7-6v-5c0-3.1-1.6-5.6-4.5-6.3V4a2.5 2.5 0 0 0-5 0v.7C6.6 5.4 5 7.9 5 11v5l-2 2v1h18v-1z"/></svg><span>Notifications</span><div class="sw on" onclick="this.classList.toggle('on')"></div></div>
-<div class="row"><svg viewBox="0 0 24 24"><path d="M4 5h16v14H4zm3 3v8l6-4z"/></svg><span>Contenu et affichage</span>›</div>
-<div class="row"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm7 6h-3a15 15 0 0 0-1.3-3.3A8 8 0 0 1 19 8zM12 4a13 13 0 0 1 1.9 4h-3.8A13 13 0 0 1 12 4zM4.3 14a8.2 8.2 0 0 1 0-4h3.4a16 16 0 0 0 0 4zm.7 2h3c.3 1.2.7 2.3 1.3 3.3A8 8 0 0 1 5 16zm7 4a13 13 0 0 1-1.9-4h3.8A13 13 0 0 1 12 20zm2.3-6H9.7a14 14 0 0 1 0-4h4.6a14 14 0 0 1 0 4zm.4 5.3c.6-1 1-2.1 1.3-3.3h3a8 8 0 0 1-4.3 3.3zM16.3 14a16 16 0 0 0 0-4h3.4a8.2 8.2 0 0 1 0 4z"/></svg><span>Langue</span><small>Français</small>›</div>
-<div class="row"><svg viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z"/></svg><span>Thème sombre</span><div class="sw on" onclick="this.classList.toggle('on')"></div></div>
-<div class="row"><svg viewBox="0 0 24 24"><path d="M12 3v10.6l3.6-3.6L17 11.4l-5 5-5-5 1.4-1.4L12 13.6zM5 20h14v2H5z" transform="translate(0,-1)"/></svg><span>Stockage</span>›</div>
-<div class="row"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm.1 17a1.4 1.4 0 1 1 0-2.8 1.4 1.4 0 0 1 0 2.8zm1.4-6.2c-.7.3-1 .6-1 1.4h-2c0-1.6.7-2.4 1.7-3 .7-.4 1.1-.8 1.1-1.4a1.6 1.6 0 0 0-3.2 0H8a3.6 3.6 0 0 1 7.2 0c0 1.4-.8 2.3-1.7 3z"/></svg><span>Aide et support</span>›</div>
-<div class="row"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 15h-2v-6h2zm0-8h-2V7h2z"/></svg><span>À propos de Blink.</span><small>v1.0.0</small>›</div>
+<div id="setRows"></div>
 <div class="row" style="color:#FF3B30;justify-content:center;font-weight:800" onclick="toast('Déconnexion')">Déconnexion</div>
+</section>
+
+<section id="s-sub" class="screen">
+<div class="head"><span onclick="go('settings')" style="font-size:28px">‹</span><span id="subTitle">Page</span><span style="width:20px"></span></div>
+<div id="subBody"></div>
 </section>
 
 <div class="sheet" id="comments">
 <b>Commentaires</b><span style="float:right;font-size:18px" onclick="comments.classList.remove('on')">✕</span>
 <div id="clist">
-<div class="cmt"><b>marie.cd</b><br>Magnifique, on sent le travail</div>
-<div class="cmt"><b>kevin_goma</b><br>On attend la suite</div>
+<div class="cmt"><img src="https://i.pravatar.cc/100?img=47"><div><b>marie.cd</b><br>Magnifique, on sent le travail</div></div>
+<div class="cmt"><img src="https://i.pravatar.cc/100?img=12"><div><b>kevin_goma</b><br>On attend la suite</div></div>
 </div>
-<input id="cinput" placeholder="Ajouter un commentaire..." onkeydown="if(event.key=='Enter')addCmt()">
+<div class="cbar"><input id="cinput" placeholder="Ajouter un commentaire..." onkeydown="if(event.key=='Enter')addCmt()">
+<button class="send grad" onclick="addCmt()"><svg viewBox="0 0 24 24"><path d="M3 20v-6l8-2-8-2V4l19 8z"/></svg></button></div>
 </div>
 <div class="toast" id="toast"></div>
 
@@ -162,7 +198,7 @@ nav button.on{color:#fff}nav button.on svg{fill:#fff}
 <button class="on" data-s="feed" onclick="go('feed')"><svg viewBox="0 0 24 24"><path d="M12 3l9 8h-3v9h-4v-6H10v6H6v-9H3z"/></svg>Accueil</button>
 <button data-s="flash" onclick="go('flash')"><svg viewBox="0 0 24 24"><path d="M13 2L4.5 13.5H11L9.5 22 19 10h-6.5z"/></svg>Flash</button>
 <button onclick="go('create')"><span class="create grad"><svg viewBox="0 0 24 24"><path d="M11 5h2v6h6v2h-6v6h-2v-6H5v-2h6z"/></svg></span></button>
-<button data-s="inbox" onclick="go('inbox')"><svg viewBox="0 0 24 24"><path d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zm9 7.4L4.2 7h15.6z"/></svg>Inbox</button>
+<button data-s="inbox" onclick="go('inbox')"><svg viewBox="0 0 24 24"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 4l-8 5-8-5V6l8 5 8-5z"/></svg><span class="badge">3</span>Inbox</button>
 <button data-s="profile" onclick="go('profile')"><svg viewBox="0 0 24 24"><path d="M12 12a5 5 0 1 0-5-5 5 5 0 0 0 5 5zm0 2c-4 0-8 2-8 5v2h16v-2c0-3-4-5-8-5z"/></svg>Profil</button>
 </nav>
 
@@ -177,40 +213,121 @@ search:'<svg viewBox="0 0 24 24"><path d="M15.5 14h-.8l-.3-.3a6.5 6.5 0 1 0-.7.7
 play:'<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>',
 music:'<svg viewBox="0 0 24 24" style="width:15px;height:15px;display:inline-block;vertical-align:-2px"><path d="M9 18V6l10-2v11.5a3.5 3.5 0 1 1-2-3.16V6.4L11 8v10.5A3.5 3.5 0 1 1 9 15.34z"/></svg>'};
 const V=[
-{src:"https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4",user:"@Hollychrist",cap:"Nouveau son en préparation #musique #bunia",likes:"12.4K",img:"https://i.pravatar.cc/100?img=59"},
-{src:"https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerJoyrides.mp4",user:"@marie.cd",cap:"Goma le soir",likes:"8.1K",img:"https://i.pravatar.cc/100?img=47"},
-{src:"https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscapes.mp4",user:"@kevin_goma",cap:"On ne lâche rien",likes:"5.7K",img:"https://i.pravatar.cc/100?img=12"}];
+{src:"https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4",user:"@Hollychrist",cap:"Nouveau son en préparation #musique #bunia",likes:12400,cmts:342,saves:1200,shares:856,img:"https://i.pravatar.cc/100?img=59"},
+{src:"https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerJoyrides.mp4",user:"@marie.cd",cap:"Goma le soir",likes:8100,cmts:128,saves:640,shares:210,img:"https://i.pravatar.cc/100?img=47"},
+{src:"https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscapes.mp4",user:"@kevin_goma",cap:"On ne lâche rien",likes:5700,cmts:96,saves:410,shares:150,img:"https://i.pravatar.cc/100?img=12"}];
+const USERS=[["Hollychrist","@Hollychrist - 1.2K abonnés",59],["marie.cd","@marie.cd - 45K abonnés",47],["kevin_goma","@kevin_goma - 8K abonnés",12],["sarah.b","@sarah.b - 120K abonnés",45]];
 const feed=document.getElementById('feed');
-function card(v){return `<div class="vid">
-<video src="${v.src}" loop muted playsinline onclick="this.paused?this.play():this.pause()"></video>
-<div class="top"><b>Suivis</b><b class="on">Pour toi</b><span class="srch">${I.search}</span></div>
+let cur=0;
+function fmt(n){return n>=1000?(n/1000).toFixed(1).replace('.0','')+'K':n}
+function card(v,i){return `<div class="vid">
+<video src="${v.src}" loop muted playsinline onclick="tapVid(this)" ondblclick="dblLike(${i})"></video>
+<div class="top"><span class="live" onclick="go('live')">LIVE</span><b>Suivis</b><b class="on">Pour toi</b><span class="srch" onclick="go('search')">${I.search}</span></div>
 <div class="info"><b style="font-size:17px">${v.user} <span class="vf">✔</span></b><p>${v.cap}</p><p>${I.music} Son original - ${v.user}</p></div>
 <div class="acts">
-<div><img class="ava" src="${v.img}"><div class="plus grad" onclick="toast('Suivi')">+</div></div>
-<div onclick="this.classList.toggle('liked')">${I.heart}${v.likes}</div>
-<div onclick="comments.classList.add('on')">${I.cmt}342</div>
-<div onclick="toast('Sauvegardé')">${I.save}1.2K</div>
-<div onclick="toast('Lien copié')">${I.share}Partager</div>
+<div><img class="ava" src="${v.img}"><div class="plus grad" onclick="this.remove();toast('Suivi')">+</div></div>
+<div class="likeBtn" onclick="toggleLike(this,${i})">${I.heart}<span>${fmt(v.likes)}</span></div>
+<div onclick="cur=${i};comments.classList.add('on')">${I.cmt}<span class="ccount">${fmt(v.cmts)}</span></div>
+<div onclick="bump(this,${i},'saves','Sauvegardé')">${I.save}<span>${fmt(v.saves)}</span></div>
+<div onclick="bump(this,${i},'shares','Lien copié')">${I.share}<span>${fmt(v.shares)}</span></div>
 <div onclick="toast('50 Blink Coin envoyés')"><span class="coinB">B</span><br>Don</div>
 <div onclick="toast('Copier le lien - Télécharger - Signaler')">${I.dots}</div>
 <div class="disc"></div>
 </div>
 <div class="bar"><i class="grad"></i></div></div>`}
-feed.innerHTML=V.map(card).join('');
-const thumbs=V.concat(V).map((v,i)=>`<div><img src="https://picsum.photos/300/400?random=${i+3}"><span>${I.play}${(i+2)*13}K</span></div>`).join('');
+function render(){feed.innerHTML=V.map(card).join('')}
+render();
+const thumbs=Array.from({length:18},(_,i)=>`<div><img src="https://picsum.photos/300/400?random=${i+3}"><span>${I.play}${(i+2)*13}K</span></div>`).join('');
 flashGrid.innerHTML=thumbs;profGrid.innerHTML=thumbs;
-function go(s){document.querySelectorAll('.screen').forEach(e=>e.classList.remove('on'));document.getElementById('s-'+s).classList.add('on');
-document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.s==s));
-document.querySelectorAll('#feed video').forEach(v=>s=='feed'?v.play().catch(()=>{}):v.pause())}
-function toast(t){const e=document.getElementById('toast');e.textContent=t;e.style.display='block';setTimeout(()=>e.style.display='none',1800)}
-function addCmt(){if(!cinput.value)return;clist.innerHTML+=`<div class="cmt"><b>@Hollychrist</b><br>${cinput.value}</div>`;cinput.value=''}
-function editProfile(){const n=prompt('Nom',pname.textContent);if(n)pname.textContent=n;const b=prompt('Bio',pbio.textContent);if(b)pbio.textContent=b;localStorage.blink=JSON.stringify({n:pname.textContent,b:pbio.textContent});toast('Profil enregistré')}
-try{const s=JSON.parse(localStorage.blink);pname.textContent=s.n;pbio.textContent=s.b}catch(e){}
+function toggleLike(el,i){const on=el.classList.toggle('liked');V[i].likes+=on?1:-1;el.querySelector('span').textContent=fmt(V[i].likes)}
+function dblLike(i){const el=document.querySelectorAll('.likeBtn')[i];if(!el.classList.contains('liked'))toggleLike(el,i)}
+function bump(el,i,k,msg){V[i][k]++;elfunction dblLike(i){const el=document.querySelectorAll('.likeBtn')[i];
+if(!el.classList.contains('liked'))toggleLike(el,i)}
+function bump(el,i,k,msg){V[i][k]++;
+el.querySelector('span').textContent=fmt(V[i][k]);toast(msg)}
+function tapVid(v){if(v.muted){v.muted=false;toast('Son activé')}
+v.paused?v.play():v.pause()}
+function go(s){document.querySelectorAll('.screen')
+.forEach(e=>e.classList.remove('on'));
+document.getElementById('s-'+s).classList.add('on');
+document.querySelectorAll('nav button')
+.forEach(b=>b.classList.toggle('on',b.dataset.s==s));
+document.querySelectorAll('#feed video')
+.forEach(v=>s=='feed'?v.play().catch(()=>{}):v.pause())}
+function toast(t){const e=document.getElementById('toast');
+e.textContent=t;e.style.display='block';
+setTimeout(()=>e.style.display='none',1800)}
+function search(q){q=q.toLowerCase();
+sugg.style.display=q?'none':'block';
+results.innerHTML=USERS.filter(u=>u[0].toLowerCase().includes(q))
+.map(u=>`<div class="user"><img src="https://i.pravatar.cc/100?img=${u[2]}">
+<div><b>${u[0]}</b><br><small>${u[1]}</small></div>
+<button class="fbtn grad" onclick="this.textContent='Suivi'">Suivre</button></div>`)
+.join('')||'<p style="padding:20px;color:#888">Aucun résultat</p>'}
+search('');
+const SET=[
+["Mon compte","Nom d'utilisateur, email, mot de passe",
+[["Nom d'utilisateur","@Hollychrist"],
+["Email","hollychriststudio@gmail.com"],["Mot de passe","Changer"]]],
+["Confidentialité","Compte privé, bloqués",
+[["Compte privé","toggle"],["Utilisateurs bloqués","0"],
+["Qui peut commenter","Tout le monde"]]],
+["Notifications","J'aime, commentaires, abonnés",
+[["J'aime","toggle"],["Commentaires","toggle"],
+["Nouveaux abonnés","toggle"],["Cadeaux Blink Coin","toggle"]]],
+["Contenu et affichage","Qualité, lecture auto",
+[["Lecture automatique","toggle"],["Qualité vidéo","Auto"],
+["Mode économie de données","toggle"]]],
+["Langue","Français",
+[["Français","Actuel"],["English",""],["Kiswahili",""]]],
+["Thème sombre","Activé",[["Thème sombre","toggle"]]],
+["Stockage","Cache et téléchargements",
+[["Cache","48 Mo"],["Vidéos téléchargées","3"],["Vider le cache",""]]],
+["Aide et support","FAQ, nous contacter",
+[["Questions fréquentes",""],["Signaler un problème",""],
+["Nous contacter",""]]],
+["À propos de Blink.","v1.0.0",
+[["Version","1.0.0"],["Conditions d'utilisation",""],
+["Politique de confidentialité",""]]]];
+setRows.innerHTML=SET.map((s,i)=>
+`<div class="row" onclick="openSub(${i})">
+<span>${s[0]}<br><small>${s[1]}</small></span>›</div>`).join('');
+function openSub(i){subTitle.textContent=SET[i][0];
+subBody.innerHTML=SET[i][2].map(r=>r[1]=='toggle'
+?`<div class="row"><span>${r[0]}</span>
+<div class="sw on" onclick="this.classList.toggle('on')"></div></div>`
+:`<div class="row" onclick="toast('${r[0]}')">
+<span>${r[0]}</span><small>${r[1]}</small>›</div>`).join('');
+go('sub')}
+function addCmt(){if(!cinput.value.trim())return;
+clist.innerHTML+=`<div class="cmt">
+<img src="https://i.pravatar.cc/100?img=59">
+<div><b>@Hollychrist</b><br>${cinput.value}</div></div>`;
+cinput.value='';V[cur].cmts++;
+document.querySelectorAll('.ccount')[cur].textContent=fmt(V[cur].cmts);
+clist.lastChild.scrollIntoView()}
+function editProfile(){const n=prompt('Nom',pname.textContent);
+if(n)pname.textContent=n;
+const b=prompt('Bio',pbio.textContent);if(b)pbio.textContent=b;
+localStorage.blink=JSON.stringify({n:pname.textContent,b:pbio.textContent});
+toast('Profil enregistré')}
+try{const s=JSON.parse(localStorage.blink);
+pname.textContent=s.n;pbio.textContent=s.b}catch(e){}
 let chosen=null;
-file.onchange=()=>{chosen=file.files[0];if(chosen){prev.src=URL.createObjectURL(chosen);prev.style.display='block'}};
-function publish(){if(!chosen)return toast('Choisis une vidéo');V.unshift({src:URL.createObjectURL(chosen),user:'@Hollychrist',cap:cap.value||'Ma vidéo Blink.',likes:'0',img:'https://i.pravatar.cc/100?img=59'});feed.innerHTML=V.map(card).join('');go('feed');toast('Publié')}
-setInterval(()=>{document.querySelectorAll('.vid').forEach(d=>{const v=d.querySelector('video'),b=d.querySelector('.bar i');if(v.duration)b.style.width=(v.currentTime/v.duration*100)+'%'})},300);
-setTimeout(()=>{splash.style.opacity=0;setTimeout(()=>splash.remove(),500);document.querySelector('#feed video').play().catch(()=>{})},1600);
+file.onchange=()=>{chosen=file.files[0];
+if(chosen){prev.src=URL.createObjectURL(chosen);
+prev.style.display='block'}};
+function publish(){if(!chosen)return toast('Choisis une vidéo');
+V.unshift({src:URL.createObjectURL(chosen),user:'@Hollychrist',
+cap:cap.value||'Ma vidéo Blink.',likes:0,cmts:0,saves:0,shares:0,
+img:'https://i.pravatar.cc/100?img=59'});
+render();go('feed');toast('Publié')}
+setInterval(()=>{document.querySelectorAll('.vid').forEach(d=>{
+const v=d.querySelector('video'),b=d.querySelector('.bar i');
+if(v.duration)b.style.width=(v.currentTime/v.duration*100)+'%'})},300);
+setTimeout(()=>{splash.style.opacity=0;
+setTimeout(()=>splash.remove(),500);
+document.querySelector('#feed video').play().catch(()=>{})},1600);
 </script>
 </body>
 </html>
